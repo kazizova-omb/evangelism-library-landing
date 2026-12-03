@@ -1,9 +1,10 @@
 ---
-// Header/footer lockup: the official All Things New wordmark ("Hope starts here.") | Revelation Media Resources.
-// The Adventist symbol was removed at the client's request (Oct 2026).
-// Wordmark: src/assets/brand/all-things-new(-white).svg, traced from the brand guide page.
-import wordmark from '../assets/brand/all-things-new.svg?url';
-import wordmarkWhite from '../assets/brand/all-things-new-white.svg?url';
+// Header/footer lockup: the OneVoice27 wordmark ("Mission for All") | Revelation Media Resources.
+// Dec 2026: OneVoice27 replaced the All Things New wordmark here at Justin's request (All Things New stays in
+// the hero image). No Adventist symbol (client's request, Oct 2026).
+// Wordmark: src/assets/brand/onevoice27(-white).svg, from the header of onevoice27.org.
+import wordmark from '../assets/brand/onevoice27.svg?url';
+import wordmarkWhite from '../assets/brand/onevoice27-white.svg?url';
 import { useT } from '../i18n';
 
 interface Props { href: string; dark?: boolean }
@@ -11,7 +12,7 @@ const { href, dark = false } = Astro.props;
 const site = useT(Astro);
 ---
 <a href={href} class:list={['brand', { 'brand--dark': dark }]}>
-  <img src={dark ? wordmarkWhite : wordmark} alt={`${site.brandSeries}: Hope starts here.`} class="brand__wordmark" width="544" height="100" />
+  <img src={dark ? wordmarkWhite : wordmark} alt="OneVoice27: Mission for All" class="brand__wordmark" width="439" height="89" />
   <span class="brand__rule" aria-hidden="true"></span>
   <span class="brand__title">{site.brand}</span>
 </a>

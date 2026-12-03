@@ -9,3 +9,4 @@ dist/
 .lighthouse/
 .wrangler/
 .dev.vars
+.stats-key

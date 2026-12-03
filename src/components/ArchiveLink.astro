@@ -1,0 +1,18 @@
+---
+// One line near the end of the landing that leads to the GC Evangelism archive (/archive).
+import { useT, getLang, localePath } from '../i18n';
+
+const site = useT(Astro);
+const a = site.archive;
+const href = localePath(getLang(Astro), '/archive');
+---
+<aside class="arclink" aria-label={a.title}>
+  <p>{a.teaser} <a href={href}>{a.teaserLink}<span aria-hidden="true"> →</span></a></p>
+</aside>
+
+<style>
+  .arclink { padding: 0 var(--gutter) clamp(56px, 6vw, 88px); text-align: center }
+  .arclink p { max-width: 760px; margin: 0 auto; padding-top: 28px; border-top: 1px solid var(--line); font-size: 16px; color: var(--ink-2) }
+  .arclink a { font-weight: 700; color: var(--navy, var(--ink)); white-space: nowrap; text-decoration: underline; text-decoration-color: rgba(31, 33, 96, .3); text-underline-offset: 4px }
+  .arclink a:hover { text-decoration-color: currentColor }
+</style>

@@ -7,3 +7,9 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# archive files: served through /dl/ (download counter); keep the raw paths out of search results
+/archive/en/*
+  X-Robots-Tag: noindex
+/archive/es/*
+  X-Robots-Tag: noindex

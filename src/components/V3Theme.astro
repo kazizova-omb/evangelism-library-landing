@@ -83,13 +83,13 @@ import '@fontsource/anton/400.css';
   :root.v3:not(#v1):not(#v2) .hero__copy { max-width: min(640px, 52%) }
 
   /* ---------- indigo blocks: trailer, about, request form ---------- */
-  :root.v3:not(#v1):not(#v2) :is(#trailer, #about) {
+  :root.v3:not(#v1):not(#v2) :is(#trailer, #about, #archive-top) {
     --ink: #FFFFFF; --ink-2: rgba(255, 255, 255, .84); --muted-solid: rgba(255, 255, 255, .66); --line: rgba(255, 255, 255, .18);
     --teal: var(--cyan-light); --gold: var(--cyan-light); --gold-hi: var(--cyan-light); --cyan: var(--cyan-light);
     background: var(--indigo); color: #fff }
-  :root.v3:not(#v1):not(#v2) :is(#trailer, #about) :is(.h2, .eyebrow) { color: #fff }
-  :root.v3:not(#v1):not(#v2) :is(#trailer, #about) .eyebrow { color: rgba(255, 255, 255, .8) }
-  :root.v3:not(#v1):not(#v2) :is(#trailer, #about) .h2 em { color: var(--cyan-light) }
+  :root.v3:not(#v1):not(#v2) :is(#trailer, #about, #archive-top) :is(.h2, .eyebrow) { color: #fff }
+  :root.v3:not(#v1):not(#v2) :is(#trailer, #about, #archive-top) .eyebrow { color: rgba(255, 255, 255, .8) }
+  :root.v3:not(#v1):not(#v2) :is(#trailer, #about, #archive-top) .h2 em { color: var(--cyan-light) }
   :root.v3:not(#v1):not(#v2) :is(#trailer, #about) .sub { color: rgba(255, 255, 255, .84) }
 
   /* trailer: poster-style head, right-aligned like the reference */

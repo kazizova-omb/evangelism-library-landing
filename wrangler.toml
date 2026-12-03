@@ -3,5 +3,12 @@ name = "revelation-media-resources"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-09-01"
 
-# Static site only: kit files are direct downloads (PUBLIC_KIT_URL) and the updates
-# signup posts to the One Voice 27 list (PUBLIC_SUBSCRIBE_URL); there is no database here.
+# Static site plus one small function: the GC Evangelism archive download counter (functions/dl/,
+# stats page functions/api/archive-stats.ts). Counts live in D1 (schema: migrations/0001_archive_downloads.sql).
+# The stats page password is the STATS_KEY secret (wrangler pages secret put STATS_KEY).
+
+[[d1_databases]]
+binding = "STATS"
+database_name = "revelation-archive-stats"
+database_id = "8efaff7f-a12d-4583-a431-5a06c9ef4c4b"
+migrations_dir = "migrations"

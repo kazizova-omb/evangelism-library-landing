@@ -1,0 +1,207 @@
+---
+// The GC Evangelism archive page: earlier resources in their original form, direct download (no registration,
+// no licence notice). Data: src/lib/archive.ts. English page: English items; Spanish page: Spanish items, then
+// the English ones marked "In English". Downloads go through /dl/ (counter, functions/dl/[[path]].ts).
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Brush from './Brush.astro';
+import { useT, getLang, localePath, withBase } from '../i18n';
+import { rich, fill } from '../lib/rich';
+import { ARCHIVE, formatOf, type ArchiveCategory, type ArchiveItem } from '../lib/archive';
+
+const site = useT(Astro);
+const lang = getLang(Astro);
+const a = site.archive;
+
+const order: ArchiveCategory[] = lang === 'es' ? ['spanish', 'outreach', 'preaching', 'leadership'] : ['outreach', 'preaching', 'leadership'];
+const groups = order
+  .map((cat) => ({ cat, items: ARCHIVE.filter((i) => i.category === cat && (lang === 'es' || i.lang === 'en')) }))
+  .filter((g) => g.items.length);
+const items = groups.flatMap((g) => g.items);
+const fileCount = items.reduce((n, i) => n + i.files.length, 0);
+
+const count = (n: number) => fill(n === 1 ? a.count.one : a.count.other, { n: String(n) });
+const num = (i: number) => String(i + 1).padStart(2, '0');
+// short labels on the small document icons
+const short = { pdf: 'PDF', doc: 'DOC', pptx: 'PPT' } as const;
+// the fanned documents in the header: one per format, from this page's own list
+const used = new Set<ArchiveItem>();
+const fan = (['pptx', 'doc', 'pdf'] as const).map((fmt) => {
+  const item = items.find((i) => !used.has(i) && formatOf(i.files[0]) === fmt) ?? items.find((i) => !used.has(i) && i.files.some((f) => formatOf(f) === fmt))!;
+  used.add(item);
+  return { fmt, title: item.title, author: item.author };
+});
+
+function size(item: ArchiveItem, file: string) {
+  const bytes = statSync(join(process.cwd(), 'public/archive', item.lang, file)).size;
+  return bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+---
+<Base title={a.title} description={a.description} breadcrumb={a.title}>
+  <header class="arc-hero" id="archive-top">
+    <Brush w={640} h={520} at="right:0;top:0" box={1924.835} x={-240.31} y={-1035.28} size={1456.895} rotate={155.9} opacity={0.22} tone="teal" />
+    <div class="wrap arc-hero__in">
+      <div class="arc-hero__text">
+        <p class="eyebrow">{a.eyebrow}</p>
+        <h1 class="h2" set:html={rich(a.heading)} />
+        <p class="sub">{a.intro}</p>
+        <ul class="arc-facts" role="list">
+          <li><b>{items.length}</b> {a.facts[0].label}</li>
+          <li><b>{fileCount}</b> {a.facts[1].label}</li>
+          <li>{a.formatsNote}</li>
+          <li>{a.sourceNote}</li>
+        </ul>
+      </div>
+
+      <!-- three sample documents fanned out: the real titles and formats of this archive -->
+      <div class="arc-stack" aria-hidden="true">
+        {fan.map((d, i) => (
+          <div class={`arc-sheet arc-sheet--${i}`}>
+            <span class={`arc-doc arc-doc--${d.fmt}`}>{short[d.fmt]}</span>
+            <p class="arc-sheet__title">{d.title}</p>
+            {d.author && <p class="arc-sheet__author">{d.author}</p>}
+            <span class="arc-sheet__lines"></span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <nav class="wrap arc-jump" aria-label={a.jumpLabel}>
+      {groups.map((g, i) => (
+        <a href={`#arc-${g.cat}`}><span class="arc-jump__num">{num(i)}</span>{a.categories[g.cat]}<span class="arc-jump__count">{g.items.length}</span></a>
+      ))}
+    </nav>
+  </header>
+
+  <div class="wrap arc-body">
+    {groups.map((g, i) => (
+      <section class="arc-group" id={`arc-${g.cat}`} aria-labelledby={`arc-${g.cat}-title`}>
+        <div class="arc-group__head">
+          <p class="arc-group__num" aria-hidden="true">{num(i)}</p>
+          <h2 class="arc-group__title" id={`arc-${g.cat}-title`}>{a.categories[g.cat]}</h2>
+          <p class="arc-group__meta">
+            {count(g.items.length)}
+            {lang === 'es' && g.cat !== 'spanish' && <span class="arc-lang">{a.inEnglish}</span>}
+          </p>
+        </div>
+
+        <ul class="arc-grid" role="list">
+          {g.items.map((item) => {
+            const main = formatOf(item.files[0]);
+            return (
+              <li class="arc-card">
+                <div class="arc-card__top">
+                  <span class={`arc-doc arc-doc--${main}`} aria-hidden="true">{short[main]}</span>
+                  <div class="arc-card__text">
+                    <h3 class="arc-card__title" lang={item.lang}>{item.title}</h3>
+                    {item.author && <p class="arc-card__author">{fill(a.by, { author: item.author })}</p>}
+                  </div>
+                </div>
+                <div class="arc-card__files">
+                  {item.files.map((file) => {
+                    const fmt = formatOf(file);
+                    return (
+                      <a class="arc-file" href={withBase(`/dl/${item.lang}/${file}`)} download
+                        aria-label={fill(a.download, { title: item.title, format: a.formats[fmt] })}
+                        data-track="archive_download" data-track-location={`${item.lang}/${file}`}>
+                        <Icon name="download" />
+                        <span class="arc-file__fmt">{a.formats[fmt]}</span>
+                        <span class="arc-file__size">{size(item, file)}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+
+    <a href={localePath(lang, '/')} class="btn btn--ghost arc-back">{site.legal.backHome}</a>
+  </div>
+</Base>
+
+<style>
+  /* ---------- header band: dark, like the landing's strong blocks ---------- */
+  /* starts below the site header, which stays on paper so its menu reads */
+  .arc-hero { position: relative; overflow: hidden; margin-top: 76px; padding: clamp(48px, 6vw, 88px) var(--gutter) 0; color: #fff; background: var(--indigo, #2A2C7C) }
+  .arc-hero > :not(.brush) { position: relative; z-index: 1 }
+  .arc-sheet { --ink: #1F2160; --muted-solid: #5E607F }
+  .arc-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px 72px; align-items: center }
+  .arc-hero .eyebrow { color: rgba(255, 255, 255, .8) }
+  .arc-hero .h2 { margin-bottom: 20px; color: #fff }
+  .arc-hero .h2 :global(em) { color: var(--cyan-light, #7FE0EC) }
+  .arc-hero .sub { max-width: 600px; margin: 0; color: rgba(255, 255, 255, .84) }
+
+  .arc-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px }
+  .arc-facts li { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); font-size: 14px; color: rgba(255, 255, 255, .86); background: rgba(255, 255, 255, .06) }
+  .arc-facts b { font-weight: 800; color: var(--cyan-light, #7FE0EC) }
+
+  /* the fanned documents */
+  .arc-stack { position: relative; height: 340px }
+  .arc-sheet { position: absolute; left: 50%; top: 50%; width: 230px; height: 300px; margin: -150px 0 0 -115px; padding: 22px 20px; border-radius: 10px; color: var(--ink, #1F2160); background: #fff;
+    box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .55), 0 0 0 1px rgba(31, 33, 96, .08) }
+  .arc-sheet--0 { transform: translateX(-118px) translateY(6px) rotate(-12deg); background: #F1EEE6 }
+  .arc-sheet--1 { transform: translateX(112px) translateY(18px) rotate(10deg); background: #F7F5F0 }
+  .arc-sheet--2 { transform: translateY(-10px) rotate(-1.5deg) }
+  .arc-sheet__title { margin-top: 18px; font-family: var(--poster, var(--display)); font-size: 24px; line-height: 1.02; text-transform: uppercase; color: var(--navy, #1F2160) }
+  .arc-sheet__author { margin-top: 8px; font-size: 12px; color: var(--muted-solid, #5E607F) }
+  .arc-sheet__lines { position: absolute; left: 20px; right: 20px; bottom: 22px; height: 70px;
+    background: repeating-linear-gradient(180deg, rgba(31, 33, 96, .12) 0 2px, transparent 2px 14px); -webkit-mask: linear-gradient(90deg, #000 70%, transparent); mask: linear-gradient(90deg, #000 70%, transparent) }
+
+  /* categories at the foot of the header */
+  .arc-jump { display: flex; gap: 8px; overflow-x: auto; margin-top: clamp(40px, 5vw, 64px); padding: 18px 0; border-top: 1px solid rgba(255, 255, 255, .16); scrollbar-width: none }
+  .arc-jump::-webkit-scrollbar { display: none }
+  .arc-jump a { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #fff; background: rgba(255, 255, 255, .08); transition: background .2s }
+  .arc-jump a:hover { background: rgba(255, 255, 255, .16) }
+  .arc-jump__num { font-size: 12px; font-weight: 700; color: var(--cyan-light, #7FE0EC) }
+  .arc-jump__count { min-width: 22px; padding: 1px 6px; border-radius: 999px; font-size: 12px; text-align: center; color: var(--indigo, #2A2C7C); background: rgba(255, 255, 255, .85) }
+
+  /* ---------- groups ---------- */
+  .arc-body { box-sizing: content-box; padding: clamp(40px, 5vw, 72px) var(--gutter) clamp(64px, 7vw, 112px) }
+  .arc-group { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 24px 56px; padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 100px }
+  .arc-group:first-child { border-top: 0; padding-top: 0 }
+  .arc-group__head { align-self: start; position: sticky; top: 110px }
+  .arc-group__num { font-family: var(--poster, var(--display)); font-size: 44px; line-height: 1; color: var(--teal, var(--gold)); margin-bottom: 10px }
+  .arc-group__title { font-family: var(--poster, var(--display)); font-weight: 400; font-size: 28px; line-height: 1.05; text-transform: uppercase; color: var(--navy, var(--ink)) }
+  .arc-group__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; color: var(--muted-solid) }
+  .arc-lang { padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); background: var(--paper-2, #ECE9E1) }
+
+  /* ---------- cards ---------- */
+  .arc-grid { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+  .arc-card { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 22px; border-radius: 8px; border: 1px solid var(--line); background: #fff; transition: box-shadow .25s, transform .25s }
+  .arc-card:hover { box-shadow: 0 18px 40px -24px rgba(31, 33, 96, .35); transform: translateY(-2px) }
+  .arc-card__top { display: flex; gap: 16px; align-items: flex-start }
+  /* a small document shape with the main format */
+  .arc-doc { flex: none; position: relative; display: grid; place-items: end center; width: 44px; height: 54px; padding-bottom: 8px; border-radius: 4px 12px 4px 4px;
+    font-size: 9.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--navy, #1F2160) }
+  .arc-doc::before { content: ""; position: absolute; top: 12px; left: 9px; right: 9px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .35); box-shadow: 0 6px 0 rgba(255, 255, 255, .35), 0 12px 0 rgba(255, 255, 255, .2) }
+  .arc-doc--doc { background: #2F5DAA }
+  .arc-doc--pptx { background: #B9593A }
+  .arc-card__title { font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--ink) }
+  .arc-card__author { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--muted-solid) }
+
+  .arc-card__files { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line) }
+  .arc-file { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 6px; font-size: 14px; font-weight: 700; color: #fff; background: var(--navy, #1F2160); transition: background .2s }
+  .arc-file:hover { background: var(--indigo, #2A2C7C) }
+  .arc-file :global(svg) { width: 16px; height: 16px; flex: none }
+  .arc-file__size { font-weight: 400; opacity: .75 }
+
+  .arc-back { margin-top: 24px }
+
+  @media (max-width: 1020px) {
+    .arc-hero__in { grid-template-columns: 1fr }
+    .arc-stack { display: none }
+    .arc-group { grid-template-columns: 1fr }
+    .arc-group__head { position: static; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px }
+    .arc-group__num { font-size: 32px; margin: 0 }
+    .arc-group__meta { width: 100%; margin-top: 0 }
+  }
+  @media (max-width: 760px) { .arc-hero { margin-top: 64px } }
+  @media (max-width: 640px) {
+    .arc-grid { grid-template-columns: 1fr }
+  }
+</style>

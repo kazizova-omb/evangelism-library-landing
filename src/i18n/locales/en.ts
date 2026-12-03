@@ -278,19 +278,43 @@ const en = {
     mailSubject: 'Volunteer translator',
   },
 
-  // The strip after the first screen: All Things New is the outreach brand of OneVoice27 (draft text, for Justin to edit)
-  onevoice: {
-    titleLead: 'All Things New is part of', // followed by the OneVoice27 name in the brand gradient
-    text: 'A worldwide movement inviting every member and every church to share Jesus, building toward September 2027.',
-    link: 'Learn about OneVoice27',
-    url: 'https://onevoice27.org/en',
+
+  // The GC Evangelism archive page (/archive): earlier resources from gcevangelism.net (draft text, for Justin to edit)
+  archive: {
+    title: 'Archive',
+    description: 'Earlier evangelism resources from the former GC Evangelism website, in their original form.',
+    eyebrow: 'GC Evangelism archive',
+    heading: 'Earlier evangelism *resources*',
+    intro: 'Resources from the former GC Evangelism website, by Robert Costa and other authors. They are kept here in their original form, separate from the All Things New materials.',
+    categories: {
+      spanish: 'Resources in Spanish',
+      outreach: 'Evangelism and community outreach',
+      preaching: 'Preaching and Bible study',
+      leadership: 'Pastoral care and leadership',
+    },
+    count: { one: '{n} resource', other: '{n} resources' },
+    jumpLabel: 'Categories',
+    // short facts beside the intro
+    facts: [
+      { value: '{items}', label: 'resources' },
+      { value: '{files}', label: 'files' },
+    ],
+    formatsNote: 'PDF, Word and PowerPoint',
+    sourceNote: 'From gcevangelism.net',
+    formats: { pdf: 'PDF', doc: 'Word', pptx: 'PowerPoint' },
+    by: 'by {author}',
+    inEnglish: 'In English',
+    download: 'Download {title}, {format}',
+    // the line near the end of the landing that leads here
+    teaser: 'Looking for earlier materials from GC Evangelism?',
+    teaserLink: 'Visit the archive',
   },
 
   footer: {
-    partOf: 'Part of the OneVoice27 movement',
     tagline: 'A modern visual library of materials for evangelistic series, made for pastors and church leaders.',
     columns: { explore: 'Explore', help: 'Help', legal: 'Legal' },
     links: {
+      archive: 'Archive',
       faq: 'Questions',
       inside: "What's inside",
       series: 'Series',

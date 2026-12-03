@@ -2,7 +2,6 @@
 import { langPaths } from '../../i18n';
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
-import OneVoice from '../../components/OneVoice.astro';
 import Trailer from '../../components/Trailer.astro';
 import VideoModal from '../../components/VideoModal.astro';
 import Inside from '../../components/Inside.astro';
@@ -13,13 +12,13 @@ import Quality from '../../components/Quality.astro';
 import Demo from '../../components/Demo.astro';
 import About from '../../components/About.astro';
 import Faq from '../../components/Faq.astro';
+import ArchiveLink from '../../components/ArchiveLink.astro';
 import Translate from '../../components/Translate.astro';
 
 export const getStaticPaths = langPaths;
 ---
 <Base home>
   <Hero />
-  <OneVoice />
   <Trailer />
   <Inside />
   <Series />
@@ -29,6 +28,7 @@ export const getStaticPaths = langPaths;
   <Demo />
   <About />
   <Faq />
+  <ArchiveLink />
   <Translate />
   <VideoModal />
 </Base>

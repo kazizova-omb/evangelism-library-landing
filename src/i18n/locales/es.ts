@@ -248,18 +248,40 @@ const es: Site = {
     mailSubject: 'Traductor voluntario',
   },
 
-  onevoice: {
-    titleLead: 'All Things New es parte de', // followed by the OneVoice27 name in the brand gradient
-    text: 'Un movimiento mundial que invita a cada miembro y a cada iglesia a compartir a Jesús, rumbo a septiembre de 2027.',
-    link: 'Conozca OneVoice27',
-    url: 'https://onevoice27.org/es',
+
+  archive: {
+    title: 'Archivo',
+    description: 'Recursos de evangelismo anteriores del antiguo sitio de GC Evangelism, en su forma original.',
+    eyebrow: 'Archivo de GC Evangelism',
+    heading: 'Recursos de evangelismo *anteriores*',
+    intro: 'Recursos del antiguo sitio de GC Evangelism, de Robert Costa y otros autores. Se conservan aquí en su forma original, aparte de los materiales de All Things New.',
+    categories: {
+      spanish: 'Recursos en español',
+      outreach: 'Evangelismo y alcance comunitario',
+      preaching: 'Predicación y estudio bíblico',
+      leadership: 'Cuidado pastoral y liderazgo',
+    },
+    count: { one: '{n} recurso', other: '{n} recursos' },
+    jumpLabel: 'Categorías',
+    facts: [
+      { value: '{items}', label: 'recursos' },
+      { value: '{files}', label: 'archivos' },
+    ],
+    formatsNote: 'PDF, Word y PowerPoint',
+    sourceNote: 'De gcevangelism.net',
+    formats: { pdf: 'PDF', doc: 'Word', pptx: 'PowerPoint' },
+    by: 'por {author}',
+    inEnglish: 'En inglés',
+    download: 'Descargar {title}, {format}',
+    teaser: '¿Busca materiales anteriores de GC Evangelism?',
+    teaserLink: 'Visite el archivo',
   },
 
   footer: {
-    partOf: 'Parte del movimiento OneVoice27',
     tagline: 'Una biblioteca visual moderna de materiales para series evangelísticas, pensada para pastores y líderes de iglesia.',
     columns: { explore: 'Explorar', help: 'Ayuda', legal: 'Legal' },
     links: {
+      archive: 'Archivo',
       faq: 'Preguntas',
       inside: 'Qué incluye',
       series: 'Serie',
