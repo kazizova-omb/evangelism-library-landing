@@ -37,4 +37,7 @@ export const config = {
   showPlaceholderTags: str(env.PUBLIC_SHOW_PLACEHOLDER_TAGS) === 'true',
   /** client preview build: noindex everywhere */
   preview: str(env.PUBLIC_PREVIEW) === 'true',
+  /** Option 2 for the client (Dec 2026): the All Things New wordmark at the top of the hero, above the
+   *  eyebrow, with OneVoice27 in the header. Built and deployed as its own preview (branch alias hero-v2). */
+  heroBrand: str(env.PUBLIC_HERO_BRAND) === 'true',
 };

@@ -7,6 +7,7 @@ import { config } from '../config';
 import { rich } from '../lib/rich';
 import { slot } from '../lib/slots';
 import { getTheme } from '../lib/theme';
+import atnWordmark from '../assets/brand/all-things-new.svg?url';
 
 const site = useT(Astro);
 const theme = getTheme(Astro);
@@ -43,7 +44,7 @@ const image = slot('hero', theme);
     <div class="hero__copy">
       <!-- The eyebrow is part of the H1 so the heading carries the category, not only the brand -->
       <h1 class="hero__title" id="hero-title">
-        <span class="hero__kicker rise"><span class="eyebrow">{h.eyebrow}</span></span>
+        <span class:list={['hero__kicker rise', { 'hero__kicker--brand': config.heroBrand }]}>{config.heroBrand && <Fragment><img class="hero__brand" src={atnWordmark} alt="All Things New" width="544" height="100" /><span class="hero__rule" aria-hidden="true"></span></Fragment>}<span class="eyebrow">{h.eyebrow}</span></span>
         <span class="h1 rise d1" set:html={rich(h.title)} />
       </h1>
       <p class="lead rise d2" set:html={rich(h.lead)} />
@@ -64,6 +65,12 @@ const image = slot('hero', theme);
 </section>
 
 <style>
+  /* option 2: All Things New and the category on one line above the title: brand | Evangelistic Series Library */
+  .hero__kicker.hero__kicker--brand { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px }
+  .hero__brand { display: block; width: clamp(150px, 13vw, 190px); height: auto }
+  .hero__rule { width: 1.5px; height: 34px; background: currentColor; opacity: .3 }
+  .hero__kicker--brand .eyebrow { margin: 0 }
+  @media (max-width: 560px) { .hero__rule { display: none } .hero__kicker.hero__kicker--brand { gap: 12px } }
   .hero { position: relative; min-height: 100vh; min-height: 100svh; max-height: 1000px; display: flex; align-items: center; overflow: hidden; isolation: isolate }
   .scene { position: absolute; inset: 0; z-index: -1; --sx: 70%; --sy: 74% }
   .scene__sky { position: absolute; inset: 0; background:
